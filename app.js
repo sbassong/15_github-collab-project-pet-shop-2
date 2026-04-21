@@ -31,16 +31,13 @@ const closeBtn = document.querySelector(".close");
 
 const gallery = document.getElementById("gallery");
 
-///step 2///// obj to store votes
+// to store votes
 const voteData = {}; ////////////
-/////////////////////////////////
 
-// This method loops through an array/list to look at each item inside
 petImages.forEach((fileName) => {
-  // A. Initialize the vote count for this specific file
-  ///step 2 ////////////////////////////////////////
+  // Initialize the vote count for this specific file
   //the param fileName is now the key in the object
-  voteData[fileName] = 0; //////
+  voteData[fileName] = 0;
 
   // we replace any -, remove the file extension, then split the owner and pet name
   const fileNameTrimmedSpace = fileName.split("-").join(" ");
@@ -52,9 +49,7 @@ petImages.forEach((fileName) => {
     const card = document.createElement("div");
     card.className = "pet-card";
 
-    //  B. IMPORTANT: Add the "ID Badge" (the data-attribute)
     // Add a data attribute so we can find this card later
-    ///helps step 3 and 4
     card.setAttribute("data-filename", fileName); /////
 
     card.innerHTML = `
@@ -73,22 +68,13 @@ petImages.forEach((fileName) => {
   }
 });
 
-// // Listen for clicks on the gallery
+
 gallery.addEventListener("click", (e) => {
   // Check if the clicked element (or its parent) is a pet-card
   const card = e.target.closest(".pet-card");
 
-  // if (e.target.classList.contains("pet-image")) {
-  //   const img = card.querySelector("img");
-  //   const petName = card.querySelector(".pet-name").innerText;
-
-  //   modal.style.display = "block";
-  //   modalImg.src = img.src;
-  //   captionText.innerHTML = `${petName}`;
-  // }
-
-  showPetModal(e, card)
-  likePet(e, card)
+  showPetModal(e, card);
+  likePet(e, card);
 });
 
 // close modal on x icon or outside image click
@@ -97,7 +83,6 @@ modal.addEventListener("click", (e) => {
     modal.style.display = "none";
   }
 });
-
 
 function findWinner() {
   let maxVotes = 0;
@@ -123,29 +108,26 @@ function findWinner() {
   });
 }
 
-
 function showPetModal(e, card) {
-    if (e.target.className.includes("pet-image")) {
-      const img = card.querySelector("img");
-      const petName = card.querySelector(".pet-name").innerText;
+  if (e.target.className.includes("pet-image")) {
+    const img = card.querySelector("img");
+    const petName = card.querySelector(".pet-name").innerText;
 
-      modal.style.display = "block";
-      modalImg.src = img.src;
-      captionText.innerHTML = `${petName}`;
-    }
+    modal.style.display = "block";
+    modalImg.src = img.src;
+    captionText.innerHTML = `${petName}`;
+  }
 }
 
 function likePet(e, card) {
   // If they clicked the Heart Button
   if (e.target.classList.contains("like-btn")) {
-      const fileName = card.getAttribute("data-filename");
-      //updates the object data
-      voteData[fileName]++;
-      //udates the UI
-      card.querySelector(".vote-count").innerText =
-        `${voteData[fileName]} Likes`;
-      //runs the function above to check for winner
-      findWinner();
-      // return; // Stop here so we don't open the modal
-    }
+    const fileName = card.getAttribute("data-filename");
+    //updates the object data
+    voteData[fileName]++;
+    //udates the UI
+    card.querySelector(".vote-count").innerText = `${voteData[fileName]} Likes`;
+
+    findWinner();
+  }
 }
